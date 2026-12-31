@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ApplyFlow — Local Workspace &amp; Live 1-Click Demo</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .hub-wrap { max-width: 1280px; margin: 18px auto 36px; padding: 0 20px; display: flex; flex-direction: column; gap: 16px; }
+    .hub-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .hub-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .frame-shell { width: 100%; height: 78vh; min-height: 580px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
+    .frame-shell iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .fill-strip { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .fill-strip-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  </style>
+</head>
+<body class="studio">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">AF</div>
+        <div>
+          <h1>ApplyFlow Local Workspace</h1>
+          <div class="pop-sub">Profile Studio · Live 1-Click Autofill Demo · Chrome Extension Ready</div>
+        </div>
+      </div>
+
+      <div class="hub-tabs">
+        <button id="tabStudio" type="button" class="tab-btn active">1. Profile Studio</button>
+        <button id="tabDemo" type="button" class="tab-btn">2. Live 1-Click Fill Demo</button>
+        <a href="options.html" target="_blank" class="btn sm">Open Studio Tab ↗</a>
+        <a href="tests/demo.html" target="_blank" class="btn sm">Open Demo Form ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="hub-wrap">
+    <section id="demoControls" class="card" hidden>
+      <div class="fill-strip">
+        <div class="fill-strip-left">
+          <span id="activeProfPill" class="profile-pill">Checking saved profile…</span>
+          <label class="inline-check"><input type="checkbox" id="overwriteDemo"> Overwrite existing</label>
+        </div>
+        <div class="toolbar">
+          <button id="oneClickFill" type="button" class="main">⚡ One-Click Fill All Details</button>
+          <button id="undoDemo" type="button" hidden>Undo Last Fill</button>
+          <button id="resetDemo" type="button">Reset Form</button>
+        </div>
+      </div>
+      <div id="demoMsg" class="status-bar" style="margin-top:10px;" hidden></div>
+    </section>
+
+    <div class="frame-shell">
+      <iframe id="workspaceFrame" src="options.html" title="ApplyFlow Workspace"></iframe>
+    </div>
+  </main>
+
+  <script src="core.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    const frame = $('workspaceFrame');
+    let mode = 'studio';
+
+    function getSavedProfile() {
+      try {
+        const raw = localStorage.getItem('af_profile');
+        return raw ? JSON.parse(raw) : null;
+      } catch { return null; }
+    }
+
+    function refreshPill() {
+      const p = getSavedProfile();
+      if (p?.fullName) {
+        const expCount = p.experiences?.length || 0;
+        const projCount = p.projects?.length || 0;
+        $('activeProfPill').textContent = `${p.fullName} · ${expCount} exp · ${projCount} proj`;
+      } else {
+        $('activeProfPill').textContent = 'No profile saved yet — upload/paste resume in Profile Studio first';
+      }
+    }
+
+    function setTab(next) {
+      mode = next;
+      $('tabStudio').classList.toggle('active', next === 'studio');
+      $('tabDemo').classList.toggle('active', next === 'demo');
+      $('demoControls').hidden = next !== 'demo';
+      frame.src = next === 'studio' ? 'options.html' : 'tests/demo.html';
+      refreshPill();
+    }
+
+    $('tabStudio').onclick = () => setTab('studio');
+    $('tabDemo').onclick = () => setTab('demo');
+
+    async function ensureEngine() {
+      const win = frame.contentWindow;
+      if (!win.__af) {
+        const code = await (await fetch('page.js')).text();
+        win.eval(code);
+      }
+      return win.__af;
+    }
+
+    function showDemoMsg(text, tone = '') {
+      const el = $('demoMsg');
+      el.textContent = text;
+      el.className = 'status-bar' + (tone ? ' ' + tone : '');
+      el.hidden = false;
+    }
+
+    $('oneClickFill').onclick = async () => {
+      refreshPill();
+      const profile = getSavedProfile();
+      if (!profile) {
+        return showDemoMsg('Save or import a resume in Tab 1 (Profile Studio) first!', 'warn');
+      }
+      const af = await ensureEngine();
+      const fields = af.scan();
+      const items = [];
+      for (const f of fields) {
+        const m = match(f, profile.customQA || []);
+        if (!m) continue;
+        const value = getProfileValue(profile, m.key);
+        if (value) items.push({ i: f.i, value });
+      }
+      const out = await af.fill(items, $('overwriteDemo').checked);
+      const filled = out.filter(x => x.status === 'Filled').length;
+      showDemoMsg(`⚡ Filled ${filled} of ${items.length} matched fields across ${fields.length} detected controls (safety guards untouched).`, filled ? 'ok' : 'warn');
+      $('undoDemo').hidden = false;
+    };
+
+    $('undoDemo').onclick = async () => {
+      const af = await ensureEngine();
+      const n = af.undo();
+      showDemoMsg(`Restored ${n} field(s).`, 'ok');
+    };
+
+    $('resetDemo').onclick = () => {
+      frame.contentWindow.location.reload();
+      $('demoMsg').hidden = true;
+      $('undoDemo').hidden = true;
+    };
+
+    frame.addEventListener('load', refreshPill);
+    refreshPill();
+  </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ApplyFlow — Profile Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="studio">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">AF</div>
+        <div>
+          <h1>ApplyFlow Profile Studio</h1>
+          <div class="pop-sub">100% local in chrome.storage.local · Zero network calls</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <select id="profileSelect" class="profile-select" aria-label="Active profile"></select>
+        <button id="newProfile" type="button" class="sm">+ New Profile</button>
+        <button id="exportJson" type="button" class="sm">Export JSON</button>
+        <button id="importJsonBtn" type="button" class="sm">Import JSON</button>
+        <input id="importJsonFile" type="file" accept=".json" class="sr-input">
+        <span id="saveState" class="save-badge"></span>
+        <button id="save" type="button" class="main">Save Profile</button>
+        <button id="del" type="button" class="danger sm">Delete All</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="studio-shell">
+    <aside class="rail">
+      <div class="meter">
+        <div class="meter-row">
+          <span>Profile Completeness</span>
+          <span id="pctLabel">0%</span>
+        </div>
+        <div class="meter-track"><div id="pctFill" class="meter-fill"></div></div>
+        <p id="statsLine" class="muted" style="margin-top:8px;font-size:11.5px;"></p>
+      </div>
+      <nav id="sectionNav" class="nav-list"></nav>
+    </aside>
+
+    <div class="content">
+      <section id="dropZone" class="card import-zone">
+        <div class="import-head">
+          <div>
+            <h2>One-Click Resume Import &amp; Auto-Parse</h2>
+            <p class="muted">Upload or paste a resume (PDF, DOCX, TXT) to automatically populate Contact, Summary, Skills, Experience, Projects, Education (College + 12th &amp; 10th), and Leadership.</p>
+          </div>
+          <label class="inline-check">
+            <input type="checkbox" id="replaceAll"> Replace non-empty fields
+          </label>
+        </div>
+
+        <div class="import-actions">
+          <label for="file" class="btn main">Choose Resume (PDF / DOCX / TXT)</label>
+          <input id="file" type="file" accept=".pdf,.docx,.txt" class="sr-input">
+          <button id="togglePaste" type="button">Paste Resume Text</button>
+        </div>
+
+        <div id="pastePanel" class="paste-box" hidden>
+          <label class="field">
+            Paste full resume text
+            <textarea id="pasteText" rows="7" placeholder="Paste resume text here and click Parse & Fill All Sections..."></textarea>
+          </label>
+          <div class="import-actions">
+            <button id="parsePasteBtn" type="button" class="main">⚡ Parse &amp; Fill All Sections</button>
+            <button id="closePasteBtn" type="button">Cancel</button>
+          </div>
+        </div>
+
+        <div id="msg" class="status-bar" role="status" style="margin-top:12px;" hidden></div>
+      </section>
+
+      <div id="form"></div>
+    </div>
+  </main>
+
+  <script src="lib/mammoth.js"></script>
+  <script src="core.js"></script>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

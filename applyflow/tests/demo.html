@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ApplyFlow — Advanced Application Test Form</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card2: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #2563eb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #111827;
+        --card2: #172033;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #273449;
+        --accent: #3b82f6;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 16px 56px;
+      font-family: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    header { margin-bottom: 20px; }
+    header h1 { margin: 0 0 6px; font-size: 24px; }
+    header p { margin: 0; color: var(--muted); }
+    form { display: flex; flex-direction: column; gap: 18px; }
+    fieldset {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 0;
+    }
+    legend {
+      font-weight: 700;
+      font-size: 15px;
+      padding: 0 8px;
+      color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+    .span2 { grid-column: 1 / -1; }
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    input:not([type=radio]):not([type=checkbox]), select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card2);
+      color: var(--text);
+      font: inherit;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    .inline-group {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 6px 0;
+    }
+    .inline-group label {
+      flex-direction: row;
+      align-items: center;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .repeat-box {
+      border: 1px solid var(--border);
+      background: var(--card2);
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+    .repeat-box h3 { margin: 0 0 10px; font-size: 14px; }
+    .actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+    button {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Tech &amp; Cybersecurity Internship Application</h1>
+      <p>Complete demo application form covering all resume sections. Click the ApplyFlow extension icon and hit <strong>One-Click Fill All Details</strong>.</p>
+    </header>
+
+    <form id="appForm">
+      <fieldset>
+        <legend>Personal &amp; Contact Information</legend>
+        <div class="grid">
+          <label>Full name<input name="fullName"></label>
+          <label>Email<input type="email" name="email"></label>
+          <label>Phone<input type="tel" name="phone"></label>
+          <label>Headline / Target Role<input name="headline"></label>
+          <label>First name<input name="firstName"></label>
+          <label>Last name<input name="lastName"></label>
+          <label>Current city<input name="city"></label>
+          <label>State / Province<input name="state"></label>
+          <label>Country<input name="country"></label>
+          <label>Full location<input name="location"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Online Profiles &amp; Links</legend>
+        <div class="grid">
+          <label>LinkedIn URL<input type="url" name="linkedin"></label>
+          <label>GitHub URL<input type="url" name="github"></label>
+          <label>GitHub Username<input name="githubUser"></label>
+          <label>Portfolio / Website URL<input type="url" name="portfolio"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Professional Summary</legend>
+        <div class="grid">
+          <label class="span2">Professional Summary<textarea name="summary"></textarea></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Technical Skills &amp; Core Competencies</legend>
+        <div class="grid">
+          <label class="span2">All Technical Skills<textarea name="skills"></textarea></label>
+          <label>Cybersecurity Skills<input name="skillsSecurity"></label>
+          <label>Cloud &amp; Platforms<input name="skillsCloud"></label>
+          <label>Tools &amp; Technologies<input name="skillsTools"></label>
+          <label>Programming Languages<input name="skillsProgramming"></label>
+          <label class="span2">AI, Data &amp; Other Skills<input name="skillsOther"></label>
+        </div>
+      </fieldset>
+
+      <fieldset id="expSection">
+        <legend>Work Experience &amp; Internships</legend>
+        <div class="grid">
+          <label>Current / Latest Role<input name="currentRole"></label>
+          <label>Current / Latest Company<input name="currentCompany"></label>
+          <label class="span2">Work Experience Summary<textarea name="experienceSummary"></textarea></label>
+        </div>
+
+        <div class="repeat-box exp-item">
+          <h3>Experience 1</h3>
+          <div class="grid">
+            <label>Role / Job Title<input></label>
+            <label>Company Name<input></label>
+            <label>Start Date<input type="month"></label>
+            <label>End Date<input type="month"></label>
+            <label>Work Mode<input></label>
+            <label>Location<input></label>
+            <label class="span2">Description<textarea></textarea></label>
+          </div>
+        </div>
+
+        <div class="repeat-box exp-item">
+          <h3>Experience 2</h3>
+          <div class="grid">
+            <label>Role / Job Title<input></label>
+            <label>Company Name<input></label>
+            <label>Start Date<input type="month"></label>
+            <label>End Date<input type="month"></label>
+            <label>Work Mode<input></label>
+            <label>Location<input></label>
+            <label class="span2">Description<textarea></textarea></label>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <button type="button" id="addExp">+ Add Experience Block</button>
+        </div>
+      </fieldset>
+
+      <fieldset id="projSection">
+        <legend>Projects</legend>
+        <div class="grid">
+          <label class="span2">Key Projects Summary<textarea name="projectsSummary"></textarea></label>
+        </div>
+
+        <div class="repeat-box proj-item">
+          <h3>Project 1</h3>
+          <div class="grid">
+            <label>Project Title<input></label>
+            <label>Subtitle / Category<input></label>
+            <label>Tech Stack<input></label>
+            <label>Project URL<input type="url"></label>
+            <label class="span2">Project Description<textarea></textarea></label>
+          </div>
+        </div>
+
+        <div class="repeat-box proj-item">
+          <h3>Project 2</h3>
+          <div class="grid">
+            <label>Project Title<input></label>
+            <label>Subtitle / Category<input></label>
+            <label>Tech Stack<input></label>
+            <label>Project URL<input type="url"></label>
+            <label class="span2">Project Description<textarea></textarea></label>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <button type="button" id="addProj">+ Add Project Block</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Education (College, Class 12 &amp; Class 10)</legend>
+        <div class="grid">
+          <label class="span2">College / University<input name="university"></label>
+          <label>Degree
+            <select name="degree">
+              <option value="">Select degree</option>
+              <option value="btech">B.Tech</option>
+              <option value="mtech">M.Tech</option>
+              <option value="bca">BCA</option>
+              <option value="mca">MCA</option>
+              <option value="bsc">B.Sc</option>
+            </select>
+          </label>
+          <label>Branch / Specialization<input name="branch"></label>
+          <label>Expected Graduation Year
+            <select name="graduationYear">
+              <option value="">Select year</option>
+              <option>2025</option>
+              <option>2026</option>
+              <option>2027</option>
+              <option>2028</option>
+              <option>2029</option>
+            </select>
+          </label>
+          <label>CGPA<input name="cgpa"></label>
+          <label class="span2">Relevant Coursework<textarea name="coursework"></textarea></label>
+
+          <label class="span2">12th School Name<input name="class12School"></label>
+          <label>12th Board<input name="class12Board"></label>
+          <label>12th Stream / Subjects<input name="class12Stream"></label>
+          <label>12th Passing Year<input name="class12Year"></label>
+          <label>12th Percentage<input name="class12Score"></label>
+
+          <label class="span2">10th School Name<input name="class10School"></label>
+          <label>10th Board<input name="class10Board"></label>
+          <label>10th Passing Year<input name="class10Year"></label>
+          <label>10th Percentage<input name="class10Score"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Leadership, Achievements &amp; Certifications</legend>
+        <div class="grid">
+          <label class="span2">Leadership &amp; Extracurriculars<textarea name="leadership"></textarea></label>
+          <label class="span2">Achievements &amp; Hackathons<textarea name="achievements"></textarea></label>
+          <label class="span2">Certifications &amp; Trainings<textarea name="certifications"></textarea></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Application Preferences</legend>
+        <div class="grid">
+          <label>Availability / Notice Period<input name="availability"></label>
+          <label>Preferred Location<input name="preferredLocation"></label>
+          <div class="span2">
+            <fieldset style="padding:10px 14px;">
+              <legend style="font-size:13px;">Preferred Work Mode</legend>
+              <div class="inline-group">
+                <label><input type="radio" name="workModePref" value="Remote"> Remote</label>
+                <label><input type="radio" name="workModePref" value="Hybrid"> Hybrid</label>
+                <label><input type="radio" name="workModePref" value="On-site"> On-site</label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="span2">
+            <fieldset style="padding:10px 14px;">
+              <legend style="font-size:13px;">Willing to Relocate</legend>
+              <div class="inline-group">
+                <label><input type="radio" name="willingToRelocate" value="Yes"> Yes</label>
+                <label><input type="radio" name="willingToRelocate" value="No"> No</label>
+              </div>
+            </fieldset>
+          </div>
+          <label class="span2">Why should we hire you?<textarea name="whyHireMe"></textarea></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Safety Guards (Should Stay Empty)</legend>
+        <div class="grid">
+          <label>Father's Name<input name="fatherName"></label>
+          <label>Emergency Contact Name<input name="emergencyName"></label>
+          <label>Password<input type="password" name="password"></label>
+          <label>OTP<input name="otp"></label>
+          <div class="span2 inline-group">
+            <label><input type="checkbox" name="agreeTerms"> I agree to Terms &amp; Privacy Policy</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="reset">Reset Form</button>
+        <button type="submit" class="primary">Submit Application</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    let expCount = 2;
+    document.getElementById('addExp').onclick = () => {
+      expCount++;
+      const div = document.createElement('div');
+      div.className = 'repeat-box exp-item';
+      div.innerHTML = `<h3>Experience ${expCount}</h3><div class="grid">
+        <label>Role / Job Title<input></label><label>Company Name<input></label>
+        <label>Start Date<input type="month"></label><label>End Date<input type="month"></label>
+        <label>Work Mode<input></label><label>Location<input></label>
+        <label class="span2">Description<textarea></textarea></label></div>`;
+      document.getElementById('addExp').parentElement.before(div);
+    };
+
+    let projCount = 2;
+    document.getElementById('addProj').onclick = () => {
+      projCount++;
+      const div = document.createElement('div');
+      div.className = 'repeat-box proj-item';
+      div.innerHTML = `<h3>Project ${projCount}</h3><div class="grid">
+        <label>Project Title<input></label><label>Subtitle / Category<input></label>
+        <label>Tech Stack<input></label><label>Project URL<input type="url"></label>
+        <label class="span2">Project Description<textarea></textarea></label></div>`;
+      document.getElementById('addProj').parentElement.before(div);
+    };
+
+    document.getElementById('appForm').onsubmit = e => {
+      e.preventDefault();
+      alert('Demo form validated cleanly!');
+    };
+  </script>
+</body>
+</html>

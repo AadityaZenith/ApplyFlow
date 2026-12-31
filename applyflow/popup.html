@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="pop">
+  <header class="pop-header">
+    <div class="brand">
+      <div class="brand-mark">AF</div>
+      <div>
+        <h1>ApplyFlow</h1>
+        <div class="pop-sub">One-Click Resume Autofill</div>
+      </div>
+    </div>
+    <button id="edit" type="button" class="sm">Profile Studio</button>
+  </header>
+
+  <section class="hero-card">
+    <div class="hero-top">
+      <select id="profileSelect" class="profile-select" aria-label="Active profile" hidden></select>
+      <span id="profilePill" class="profile-pill">No profile loaded</span>
+      <button id="scan" type="button" class="sm">Rescan</button>
+    </div>
+
+    <button id="fill" type="button" class="hero-btn" disabled>⚡ One-Click Fill All Details</button>
+
+    <div class="pop-actions">
+      <label id="ow" class="inline-check" hidden>
+        <input type="checkbox" id="over"> Overwrite existing values
+      </label>
+      <button id="undo" type="button" class="sm" hidden>Undo last fill</button>
+    </div>
+  </section>
+
+  <div id="msg" class="status-bar" role="status">Scanning page…</div>
+  <div id="list" class="pop-list"></div>
+
+  <script src="core.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
