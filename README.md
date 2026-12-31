@@ -29,6 +29,14 @@ ApplyFlow is a local-first Chrome extension for reducing repetitive job applicat
 - **Keep control:** ApplyFlow fills fields; **you review and submit** the application.
 - **No build step:** load the extension directly from the `applyflow/` folder.
 
+## Preview
+
+<div align="center">
+
+![ApplyFlow Profile Studio](assets/applyflow-profile-studio.png)
+
+</div>
+
 ## Get started
 
 ### Install locally
